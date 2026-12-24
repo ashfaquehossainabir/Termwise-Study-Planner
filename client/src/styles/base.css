@@ -1,0 +1,99 @@
+/* Design tokens. Every color in the app comes from here. */
+:root {
+  color-scheme: light;
+  --ground: #f3f5fb;
+  --surface: #ffffff;
+  --sunken: #f3f5fa;
+  --line: #e3e7f1;
+  --line-strong: #bcc5d9;
+  --ink: #10162b;
+  --ink-2: #566079;
+  --primary: #2350f0;
+  --primary-hover: #1a3fc9;
+  --primary-soft: #e8edff;
+  --primary-text: #2350f0; /* For blue text and icons. */
+  --on-primary: #ffffff;
+  --danger: #c0232c;
+  --danger-soft: #fdebec;
+  --warn: #8a5200;
+  --warn-soft: #fff4dc;
+  --good: #0b6e45;
+  --float: #141b33; /* Messages that float above the page, dark in both themes. */
+  --hero: radial-gradient(90% 160% at 100% 0%, #5f8dff 0%, transparent 55%), radial-gradient(70% 140% at 45% 130%, #0fa3c9 0%, transparent 55%), #1d43d8;
+  --shadow: 0 1px 2px rgb(16 22 43 / 4%), 0 6px 20px rgb(16 22 43 / 4%);
+  --shadow-lift: 0 2px 4px rgb(16 22 43 / 5%), 0 14px 32px rgb(16 22 43 / 10%);
+  --shadow-high: 0 24px 64px rgb(16 22 43 / 24%);
+
+  --c-blue: #257de0;
+  --c-orange: #f47230;
+  --c-aqua: #00b894;
+  --c-yellow: #f2a600;
+  --c-magenta: #ee7fac;
+  --c-green: #008a17;
+  --c-violet: #6a4ce2;
+  --c-red: #ec4647;
+  --c-none: #8b9992;
+
+  --radius: 20px;
+  --radius-small: 12px;
+  --gutter: clamp(16px, 2.6vw, 36px);
+  font: 400 16px/1.5 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #1f1f22;
+  --surface: #2a2a2e;
+  --sunken: #232327;
+  --line: #3d3d43;
+  --line-strong: #63636c;
+  --ink: #f2f2f4;
+  --ink-2: #b4b4bd;
+  --primary: #2f5cff;
+  --primary-hover: #244deb;
+  --primary-soft: #2a3354;
+  --primary-text: #9db4ff; /* The same blue, light enough to read on gray. */
+  --danger: #ff9a9d;
+  --danger-soft: #40262a;
+  --warn: #f3c063;
+  --warn-soft: #3a2f1a;
+  --good: #79d6a0;
+  --float: #434349;
+  --shadow: 0 0 0 transparent;
+  --shadow-lift: 0 14px 32px rgb(0 0 0 / 35%);
+  --shadow-high: 0 24px 64px rgb(0 0 0 / 55%);
+
+  --c-blue: #338ced;
+  --c-orange: #e76624;
+  --c-aqua: #00a888;
+  --c-yellow: #d28e05;
+  --c-magenta: #e24d8b;
+  --c-green: #0aac23;
+  --c-violet: #9887ef;
+  --c-red: #eb6263;
+  --c-none: #7d8c85;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; }
+h2 { font-size: 1.12rem; font-weight: 650; letter-spacing: -0.015em; }
+h3 { font-size: 1rem; font-weight: 700; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; padding: 0; }
+a { color: var(--primary-text); font-weight: 600; text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+button:disabled { cursor: not-allowed; }
+svg { flex: none; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+main:focus { outline: none; }
+.muted { color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
