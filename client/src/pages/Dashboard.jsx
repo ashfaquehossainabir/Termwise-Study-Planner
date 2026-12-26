@@ -14,6 +14,14 @@ import ClassForm from '../forms/ClassForm.jsx';
 import BlockForm, { nextSlot } from '../forms/BlockForm.jsx';
 import AutoPlanDialog from '../forms/AutoPlanDialog.jsx';
 
+function greetingFor(hour) {
+  if (hour >= 5 && hour < 12) return 'Good morning';   // 5:00 AM – 11:59 AM
+  if (hour >= 12 && hour < 14) return 'Good noon';     // 12:00 PM – 1:59 PM
+  if (hour >= 14 && hour < 17) return 'Good afternoon'; // 2:00 PM – 4:59 PM
+  if (hour >= 17 && hour < 21) return 'Good evening';  // 5:00 PM – 8:59 PM
+  return 'Good night';                                 // 9:00 PM – 4:59 AM
+}
+
 export default function Dashboard() {
   const { user } = useAuth();
   const { today, minute, hour } = useNow();
@@ -30,8 +38,7 @@ export default function Dashboard() {
   const [dialog, setDialog] = useState(null);
   const close = () => setDialog(null);
 
-  const part = hour < 5 ? 'night' : hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
-  const greeting = `Good ${part === 'night' ? 'evening' : part}, ${user.name.split(' ')[0]}`;
+  const greeting = `${greetingFor(hour)}, ${user.name.split(' ')[0]}`;
 
   return (
     <>
