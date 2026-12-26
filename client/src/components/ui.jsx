@@ -18,10 +18,24 @@ export function Logo() {
   );
 }
 
+// The logo as a solid object: three study blocks drop into a glossy badge.
+function Preloader({ still }) {
+  return (
+    <div className={`preloader ${still ? 'still' : ''}`} role="status" aria-label={still ? 'Termwise' : 'Loading Termwise'}>
+      <div className="pre-stage" aria-hidden="true">
+        <div className="pre-tile"><i /><i /><i /></div>
+        <div className="pre-shadow" />
+      </div>
+      <span className="pre-word" aria-hidden="true">Termwise</span>
+      <div className="pre-track" aria-hidden="true"><i /></div>
+    </div>
+  );
+}
+
 export function Splash({ failed, onRetry }) {
   return (
     <div className="splash">
-      <Logo />
+      <Preloader still={failed} />
       {failed && (
         <>
           <p>The server is not responding. Make sure it is running, then try again.</p>

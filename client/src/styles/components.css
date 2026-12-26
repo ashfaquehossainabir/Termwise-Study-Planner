@@ -280,14 +280,89 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--primary); widt
   .account-side .nav-item, .account-side .logout-button { min-height: 36px; }
 }
 
-/* Preloader: the three study blocks of the logo fill in one after another. */
-.splash .logo { flex-direction: column; gap: 18px; font-size: clamp(1.5rem, 5vw, 1.9rem); }
-.splash .logo svg { box-sizing: border-box; width: clamp(76px, 20vmin, 108px); height: auto; aspect-ratio: 1; padding: 18px; border-radius: 28%; background: #fff; color: #1d43d8; --logo-accent: #0fa3c9; animation: splash-float 1.8s ease-in-out infinite; }
-.splash .logo rect { transform-box: fill-box; transform-origin: top; animation: splash-block 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-.splash .logo rect:nth-child(2) { animation-delay: 0.18s; }
-.splash .logo rect:nth-child(3) { animation-delay: 0.36s; }
-@keyframes splash-block { 0%, 70%, 100% { transform: scaleY(1); opacity: 1; } 35% { transform: scaleY(0.3); opacity: 0.45; } }
-@keyframes splash-float { 0%, 100% { transform: translateY(0); box-shadow: 0 14px 30px rgb(5 18 80 / 0.3); } 50% { transform: translateY(-7px); box-shadow: 0 24px 40px rgb(5 18 80 / 0.24); } }
-/* Once loading has failed, or with reduced motion, the logo holds still. */
-.splash:has(button) .logo :is(svg, rect) { animation: none; }
-@media (prefers-reduced-motion: reduce) { .splash .logo :is(svg, rect) { animation: none; } }
+/* Preloader. Sizes follow --u, so the whole object scales with the screen. */
+.preloader { --u: clamp(0.82px, 0.22vmin, 1.3px); display: grid; justify-items: center; gap: calc(14 * var(--u)); }
+.pre-stage { display: grid; justify-items: center; gap: calc(20 * var(--u)); perspective: 600px; }
+.pre-tile { position: relative; width: calc(112 * var(--u)); height: calc(112 * var(--u)); border-radius: calc(32 * var(--u)); overflow: hidden;
+  background: linear-gradient(150deg, #fff 30%, #dbe5ff);
+  box-shadow: inset 0 2px 1px #fff, inset 0 calc(-6 * var(--u)) calc(10 * var(--u)) rgb(29 67 216 / 0.18), 0 calc(18 * var(--u)) calc(36 * var(--u)) rgb(4 14 70 / 0.35);
+  animation: pre-float 2.6s ease-in-out infinite; }
+.pre-tile i { position: absolute; width: calc(22 * var(--u)); border-radius: calc(7 * var(--u)); background: linear-gradient(160deg, #4f7dff, #1d43d8 60%, #132f9e);
+  box-shadow: inset 0 2px 1px rgb(255 255 255 / 0.45), 0 calc(5 * var(--u)) calc(8 * var(--u)) rgb(19 47 158 / 0.35);
+  animation: pre-drop 2.6s linear infinite both; }
+.pre-tile i:nth-child(1) { left: calc(17 * var(--u)); top: calc(27 * var(--u)); height: calc(46 * var(--u)); }
+.pre-tile i:nth-child(2) { left: calc(45 * var(--u)); top: calc(42 * var(--u)); height: calc(50 * var(--u)); background: linear-gradient(160deg, #3fd0ec, #0fa3c9 60%, #0a728e); animation-delay: 0.14s; }
+.pre-tile i:nth-child(3) { left: calc(73 * var(--u)); top: calc(27 * var(--u)); height: calc(32 * var(--u)); animation-delay: 0.28s; }
+/* A glint of light crossing the glossy surface. */
+.pre-tile::after { content: ''; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 0.75) 50%, transparent 58%); translate: -70% 0; animation: pre-glint 2.6s ease-in-out infinite; }
+.pre-shadow { width: calc(86 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, rgb(4 14 70 / 0.5), transparent); animation: pre-shadow 2.6s ease-in-out infinite; }
+.pre-word { font-size: calc(26 * var(--u)); font-weight: 800; letter-spacing: -0.02em; text-shadow: 0 2px 12px rgb(4 14 70 / 0.35); }
+.pre-track { width: calc(120 * var(--u)); height: 4px; border-radius: 4px; overflow: hidden; background: rgb(255 255 255 / 0.22); }
+.pre-track i { display: block; width: 45%; height: 100%; border-radius: inherit; background: #fff; animation: pre-track 1.3s ease-in-out infinite; }
+/* Each block falls, squashes on landing, bounces once, rests, then lifts away. */
+@keyframes pre-drop {
+  0% { transform: translateY(-130%) scale(0.92, 1.1); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.6); }
+  18% { transform: translateY(0) scale(1); opacity: 1; }
+  22% { transform: translateY(6%) scale(1.14, 0.86); }
+  29% { transform: translateY(-9%) scale(0.97, 1.04); animation-timing-function: ease-in; }
+  36% { transform: translateY(0) scale(1.04, 0.97); }
+  41%, 80% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.5, -0.4, 1, 1); }
+  92%, 100% { transform: translateY(-130%); opacity: 0; }
+}
+@keyframes pre-float { 0%, 100% { transform: translateY(0) rotateX(0) rotateY(-7deg); } 50% { transform: translateY(calc(-9 * var(--u))) rotateX(7deg) rotateY(7deg); } }
+@keyframes pre-shadow { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 0.76; opacity: 0.55; } }
+@keyframes pre-glint { 0%, 45% { translate: -70% 0; } 75%, 100% { translate: 70% 0; } }
+@keyframes pre-track { from { translate: -100% 0; } to { translate: 230% 0; } }
+/* After a failed load, or with reduced motion, the finished logo holds still. */
+.preloader.still :is(.pre-tile, .pre-tile i, .pre-shadow), .preloader.still .pre-tile::after { animation: none; }
+.preloader.still .pre-track { display: none; }
+@media (prefers-reduced-motion: reduce) { .preloader :is(.pre-tile, .pre-tile i, .pre-shadow, .pre-track i), .preloader .pre-tile::after { animation: none; } }
+/* Short screens, such as a phone turned sideways. */
+@media (max-height: 480px) { .preloader { --u: 0.72px; gap: 8px; } .pre-stage { gap: 10px; } .splash { gap: 10px; padding: 12px; } }
+.splash .button.primary { border-color: transparent; background: #fff; color: #17338f; }
+
+/* Button motion: a springy lift, a sweep of light, and a firm press. */
+.button { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; isolation: isolate; overflow: hidden;
+  transition: translate 0.35s var(--spring), scale 0.2s var(--spring), box-shadow 0.35s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+.button::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgb(120 160 255 / 0.22) 50%, transparent 70%); translate: -110% 0; }
+.button.primary::after, .button.danger::after { background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.32) 50%, transparent 70%); }
+.button svg { transition: translate 0.35s var(--spring); }
+.button:active:not(:disabled) { transform: none; scale: 0.96; translate: 0 0; box-shadow: 0 1px 3px rgb(16 22 43 / 0.2); transition-duration: 0.08s; }
+.icon-button { transition: background-color 0.25s ease, color 0.25s ease, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.icon-button:active:not(:disabled) { scale: 0.9; }
+.nav-item { transition: background-color 0.25s ease, color 0.25s ease, translate 0.25s ease; }
+/* Hover effects only where there is a real pointer, so nothing sticks after a tap. */
+@media (hover: hover) {
+  .button:hover:not(:disabled, :active, [aria-busy='true']) { translate: 0 -2px; box-shadow: 0 10px 22px rgb(16 22 43 / 0.16); }
+  .button.primary:hover:not(:disabled, :active) { box-shadow: 0 12px 26px rgb(36 80 240 / 0.38); }
+  .button:hover:not(:disabled)::after { translate: 110% 0; transition: translate 0.75s ease; }
+  .button:hover:not(:disabled) svg:not(.spin) { translate: 2px 0; }
+  .icon-button:hover:not(:disabled) { scale: 1.08; }
+  .sidebar .nav-item:hover, .drawer .nav-item:hover { translate: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .button:hover, .icon-button:hover, .nav-item:hover, .button svg { translate: none !important; scale: 1 !important; } .button::after { display: none; } }
+
+/* Preloader, smoother: the badge eases in, blocks settle, then ripple in a gentle wave. */
+.pre-stage { position: relative; }
+.pre-stage::before { content: ''; position: absolute; top: 0; width: calc(112 * var(--u)); height: calc(112 * var(--u)); border-radius: calc(32 * var(--u)); border: 2px solid rgb(255 255 255 / 0.55); animation: pre-ripple 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) 0.8s infinite both; }
+.pre-tile { animation: pre-enter 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both, pre-float 4.8s ease-in-out 0.7s infinite; }
+.pre-tile i { transform-origin: top; animation: pre-settle 0.8s cubic-bezier(0.34, 1.45, 0.64, 1) 0.2s both, pre-wave 2.4s ease-in-out 1.2s infinite; }
+.pre-tile i:nth-child(2) { animation-delay: 0.32s, 1.4s; }
+.pre-tile i:nth-child(3) { animation-delay: 0.44s, 1.6s; }
+.pre-tile::after { animation: pre-glint 3.2s ease-in-out 1s infinite both; }
+.pre-shadow { animation: pre-shadow 4.8s ease-in-out 0.7s infinite; }
+.pre-word, .pre-track { animation: pre-rise 0.7s ease 0.35s both; }
+.pre-track i { width: 100%; transform-origin: left; animation: pre-fill 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes pre-enter { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
+@keyframes pre-settle { from { opacity: 0; translate: 0 -70%; } to { opacity: 1; translate: 0 0; } }
+@keyframes pre-wave { 0%, 60%, 100% { scale: 1 1; } 30% { scale: 1 0.62; } }
+@keyframes pre-ripple { 0% { scale: 1; opacity: 0.8; } 70%, 100% { scale: 1.6; opacity: 0; } }
+@keyframes pre-rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pre-fill { 0% { scale: 0 1; opacity: 1; } 70% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+.preloader.still :is(.pre-tile, .pre-tile i, .pre-shadow, .pre-word), .preloader.still .pre-tile::after { animation: none; }
+.preloader.still .pre-stage::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .preloader :is(.pre-tile, .pre-tile i, .pre-shadow, .pre-track i, .pre-word, .pre-track), .preloader .pre-tile::after { animation: none; } .pre-stage::before { display: none; } }
+
+/* The app fades in as the preloader leaves. */
+.shell { animation: app-in 0.5s ease backwards; }
+@keyframes app-in { from { opacity: 0; } to { opacity: 1; } }
