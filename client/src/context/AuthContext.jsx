@@ -7,7 +7,15 @@ export const useAuth = () => useContext(AuthContext);
 
 function applyTheme(theme) {
   const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const root = document.documentElement;
+  const next = dark ? 'dark' : 'light';
+  const paint = () => { root.dataset.theme = next; };
+  // Cross-fade the whole page where the browser can; otherwise switch at once.
+  if (root.dataset.theme !== next && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.startViewTransition(paint);
+  } else {
+    paint();
+  }
   try {
     localStorage.setItem('termwise-theme', theme);
   } catch {
