@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { CalendarArrowDown, Camera, Database, Download, KeyRound, LogOut, Mail, MonitorSmartphone, ShieldCheck, Trash2, UserRound } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CalendarArrowDown, Camera, Database, Download, KeyRound, LoaderCircle, LogOut, Mail, MonitorSmartphone, ShieldCheck, Trash2, UserRound } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { useNow } from '../lib/dates.js';
 import { shrinkPhoto } from '../lib/photo.js';
@@ -31,9 +31,37 @@ export default function AccountDialog({ onClose }) {
             <button key={id} type="button" className={`nav-item ${id === tab ? 'active' : ''}`} aria-current={id === tab ? 'true' : undefined} onClick={() => setTab(id)}><Icon size={18} /><span>{label}</span></button>
           ))}
         </nav>
+        <LogoutButton />
       </aside>
       <div className="account-view" key={tab}><View /></div>
     </Modal>
+  );
+}
+
+const LOGOUT_DELAY = 3000;
+
+// Shows a spinner, waits, then ends the session. Closing the dialog cancels the logout.
+function LogoutButton() {
+  const { logout } = useAuth();
+  const { toast } = useFeedback();
+  const [leaving, setLeaving] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const leave = () => {
+    if (leaving) return;
+    setLeaving(true);
+    timer.current = setTimeout(() => {
+      logout().catch((error) => {
+        setLeaving(false);
+        toast(error.message, { error: true });
+      });
+    }, LOGOUT_DELAY);
+  };
+  return (
+    <button type="button" className="button quiet-danger wide logout-button" aria-busy={leaving} aria-disabled={leaving} onClick={leave}>
+      {leaving ? <LoaderCircle size={17} className="spin" aria-hidden="true" /> : <LogOut size={17} aria-hidden="true" />}
+      <span role="status">{leaving ? 'Logging out…' : 'Log out'}</span>
+    </button>
   );
 }
 
@@ -143,7 +171,7 @@ function Security() {
 }
 
 function YourData() {
-  const { enter, logout } = useAuth();
+  const { enter } = useAuth();
   const { toast } = useFeedback();
   const { today } = useNow();
   const [deleting, setDeleting] = useState(false);
@@ -162,9 +190,6 @@ function YourData() {
         </Row>
         <Row icon={CalendarArrowDown} title="Calendar file" text="Classes, exams, study blocks and deadlines for Google, Apple or Outlook.">
           <a className="button small" href={`/api/calendar?today=${today}`} download>Download</a>
-        </Row>
-        <Row icon={LogOut} title="Log out" text="End your session on this device.">
-          <button type="button" className="button small" onClick={() => logout().catch((error) => toast(error.message, { error: true }))}>Log out</button>
         </Row>
       </div>
       <section className="danger-zone">

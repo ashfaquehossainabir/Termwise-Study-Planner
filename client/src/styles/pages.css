@@ -356,3 +356,9 @@ ul.subject-grid > li { display: grid; }
   .grades b small { display: block; margin: 0; }
   .results button { gap: 10px; }
 }
+
+/* Very narrow phones: the progress ring moves under the greeting. */
+@media (max-width: 380px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }
+  .hero > * { grid-column: 1 / -1; grid-row: auto; }
+}

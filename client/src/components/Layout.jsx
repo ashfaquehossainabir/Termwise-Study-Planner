@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { BookOpen, CalendarDays, CalendarPlus, ChartColumn, ChevronsUpDown, CircleCheckBig, GraduationCap, House, Layers, LogOut, Menu, Moon, NotebookPen, Pause, Play, Plus, Repeat, Search, Settings, Sun, Timer } from 'lucide-react';
+import { BookOpen, CalendarDays, CalendarPlus, ChartColumn, ChevronsUpDown, CircleCheckBig, GraduationCap, House, Layers, Menu, Moon, NotebookPen, Pause, Play, Plus, Repeat, Search, Settings, Sun, Timer } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useFeedback } from '../context/FeedbackContext.jsx';
 import { MODES, useCountdown, useTimer } from '../context/TimerContext.jsx';
@@ -100,8 +100,7 @@ function ThemeButton() {
 }
 
 export default function Layout() {
-  const { user, logout } = useAuth();
-  const { toast } = useFeedback();
+  const { user } = useAuth();
   const { started } = useTimer();
   const { today, minute } = useNow();
   const { pathname } = useLocation();
@@ -128,7 +127,6 @@ export default function Layout() {
     return () => window.removeEventListener('keydown', open);
   }, []);
 
-  const leave = () => logout().catch((error) => toast(error.message, { error: true }));
   const closePanel = useCallback(() => setPanel(null), []);
   const close = () => setDialog(null);
   const create = (type) => {
@@ -150,7 +148,6 @@ export default function Layout() {
   const foot = (onClick) => (
     <div className="nav-foot">
       <NavItem {...SETTINGS} onClick={onClick} />
-      <button type="button" className="nav-item" title="Log out" onClick={leave}><LogOut size={20} /><span>Log out</span></button>
       <button type="button" className="who" aria-label="Open your account" title="Your account" onClick={() => setPanel('account')}><Avatar user={user} /><span className="who-text"><strong>{user.name}</strong><span>{user.email}</span></span><ChevronsUpDown size={16} /></button>
     </div>
   );

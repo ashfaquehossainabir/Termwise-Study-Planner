@@ -253,3 +253,29 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--primary); widt
 @media (max-width: 359px) {
   .field-row, .field-row.three { grid-template-columns: minmax(0, 1fr); } /* Dates need the full width. */
 }
+
+/* Logout sits at the foot of the account dialog's side panel. */
+.account-side .logout-button { flex: none; margin-top: auto; }
+.logout-button[aria-busy='true'] { cursor: progress; }
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Phones: the whole account dialog scrolls, so the open section is never squeezed. */
+@media (max-width: 767px) {
+  .account .modal-body { overflow-y: auto; }
+  .account-side, .account-view { flex: none; overflow: visible; }
+  .account .modal-head .icon-button { background: var(--surface); }
+  .account-side .logout-button { margin-top: 0; }
+}
+@media (max-width: 380px) {
+  .account-who .avatar.large { width: 60px; height: 60px; }
+}
+/* Short, wide screens such as a phone turned sideways: a compact side panel keeps Log out in view. */
+@media (min-width: 768px) and (max-height: 560px) {
+  .modal.account { height: calc(100dvh - 20px); max-height: none; }
+  .account-side { gap: 10px; padding: 12px; }
+  .account-who { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 10px; text-align: left; }
+  .account-who .avatar.large { width: 48px; height: 48px; font-size: 1rem; }
+  .account-who small { display: none; }
+  .account-side .nav-item, .account-side .logout-button { min-height: 36px; }
+}
