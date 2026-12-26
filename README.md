@@ -55,6 +55,15 @@ To send real emails, fill in the `SMTP_` values in `server/.env`.
 
 The site must use HTTPS in production, because the login cookie is only sent over a secure connection.
 
+### Frontend on Vercel, backend on Render
+
+1. Deploy the backend to Render with the steps above (root directory empty).
+2. In `client/vercel.json`, replace `YOUR-RENDER-APP` with your Render service name, then push.
+3. In Vercel, import the repository, set Root Directory to `client`, and add `SITE_URL` (your Vercel address).
+4. In Render, set `CLIENT_URL` to the same Vercel address and redeploy.
+
+Free Render services block SMTP ports 25, 465 and 587, so password reset emails need a provider that supports port 2525, or a paid instance.
+
 ## Search engines and link previews
 
 Every page has its own title and description, all in `client/src/lib/seo.js`. Change the site name or any wording there.
