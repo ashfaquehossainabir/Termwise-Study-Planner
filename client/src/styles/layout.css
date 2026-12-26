@@ -79,8 +79,41 @@ main#main { width: 100%; max-width: 1400px; margin: 0 auto; padding: 18px var(--
   .topbar-logo .logo-word { display: none; }
 }
 
-/* Short screens: Settings and your account stay reachable while the links scroll. */
-@media (min-width: 768px) and (max-height: 560px) {
-  .nav-foot { position: sticky; bottom: -16px; background: var(--surface); padding-bottom: 6px; }
-  .who { margin-top: 2px; }
+/* Settings and the account box stay pinned; only the links above them scroll.
+   Applies to the sidebar and to the phone menu. */
+.sidebar, .drawer .modal-body { overflow: hidden; }
+.sidebar > a, .nav-foot { flex: none; }
+.sidebar > nav, .drawer .modal-body > nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.drawer .modal-body { min-height: 0; }
+.nav-foot { padding-top: 10px; border-top: 1px solid var(--line); }
+.who { margin-top: 8px; border-color: var(--line); text-align: left; }
+.drawer .modal-body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+
+/* Short screens: tighter rows so more links fit without scrolling. */
+@media (min-width: 768px) and (max-height: 700px) {
+  .sidebar { gap: 12px; padding-block: 12px 10px; }
+  .sidebar .nav-group + .nav-group { margin-top: 8px; }
+  .sidebar .nav-group > p { padding-bottom: 2px; }
+  .sidebar .nav-item { min-height: 36px; }
+  .nav-foot { padding-top: 6px; }
+  .sidebar .who { margin-top: 4px; padding-block: 7px; }
 }
+/* The narrow tablet rail stacks icon over label, so its rows stay a little taller. */
+@media (min-width: 768px) and (max-width: 1179px) and (max-height: 700px) {
+  .sidebar .nav-item { min-height: 46px; }
+  .sidebar .who { padding-block: 2px; }
+}
+
+/* Phone held sideways: Settings shares a row with the account box to leave room for links. */
+@media (max-height: 480px) {
+  .drawer .modal-head { padding-block: 8px 2px; }
+  .drawer .modal-body { gap: 8px; padding-bottom: 8px; }
+  .drawer .nav-item { min-height: 38px; }
+  .drawer .nav-foot { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; padding-top: 6px; }
+  .drawer .nav-foot .nav-item { justify-content: center; width: 44px; padding: 0; }
+  .drawer .nav-foot .nav-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .drawer .who { margin-top: 0; padding-block: 5px; }
+}
+
+/* The logo stays above the scrolling links, set apart like the account box below them. */
+.sidebar > a { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
