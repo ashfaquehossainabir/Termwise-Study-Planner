@@ -282,26 +282,23 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--primary); widt
 
 /* Preloader. Sizes follow --u, so the whole object scales with the screen.
    Every loop uses "alternate": it eases there and back, so it never snaps to a new start. */
-.preloader { --u: clamp(0.82px, 0.22vmin, 1.3px); --beat: 1.2s; display: grid; justify-items: center; gap: calc(14 * var(--u)); animation: pre-enter 0.6s ease both; }
+.preloader { --u: clamp(0.82px, 0.22vmin, 1.3px); --beat: 1.2s; display: grid; justify-items: center; gap: calc(14 * var(--u)); animation: pre-enter 0.4s ease both; }
 .pre-stage { display: grid; justify-items: center; gap: calc(20 * var(--u)); }
 .pre-tile { position: relative; width: calc(112 * var(--u)); height: calc(112 * var(--u)); border-radius: calc(32 * var(--u));
   background: linear-gradient(150deg, #fff 30%, #dbe5ff);
-  box-shadow: inset 0 2px 1px #fff, inset 0 calc(-6 * var(--u)) calc(10 * var(--u)) rgb(29 67 216 / 0.18), 0 calc(18 * var(--u)) calc(36 * var(--u)) rgb(4 14 70 / 0.35);
-  animation: pre-float calc(var(--beat) * 2) ease-in-out infinite alternate; }
-.pre-tile i { position: absolute; width: calc(22 * var(--u)); border-radius: calc(7 * var(--u)); transform-origin: top; background: linear-gradient(160deg, #4f7dff, #1d43d8 60%, #132f9e);
+  box-shadow: inset 0 2px 1px #fff, inset 0 calc(-6 * var(--u)) calc(10 * var(--u)) rgb(29 67 216 / 0.18), 0 calc(18 * var(--u)) calc(36 * var(--u)) rgb(4 14 70 / 0.35); }
+.pre-tile i { position: absolute; width: calc(22 * var(--u)); border-radius: calc(7 * var(--u)); background: linear-gradient(160deg, #4f7dff, #1d43d8 60%, #132f9e);
   box-shadow: inset 0 2px 1px rgb(255 255 255 / 0.45), 0 calc(5 * var(--u)) calc(8 * var(--u)) rgb(19 47 158 / 0.35);
-  animation: pre-wave var(--beat) ease-in-out infinite alternate; }
+  animation: pre-light 0.9s ease-in-out infinite alternate; }
 .pre-tile i:nth-child(1) { left: calc(17 * var(--u)); top: calc(27 * var(--u)); height: calc(46 * var(--u)); }
-.pre-tile i:nth-child(2) { left: calc(45 * var(--u)); top: calc(42 * var(--u)); height: calc(50 * var(--u)); background: linear-gradient(160deg, #3fd0ec, #0fa3c9 60%, #0a728e); animation-delay: -0.8s; }
-.pre-tile i:nth-child(3) { left: calc(73 * var(--u)); top: calc(27 * var(--u)); height: calc(32 * var(--u)); animation-delay: -1.6s; }
-.pre-shadow { width: calc(86 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, rgb(4 14 70 / 0.5), transparent); animation: pre-shadow calc(var(--beat) * 2) ease-in-out infinite alternate; }
+.pre-tile i:nth-child(2) { left: calc(45 * var(--u)); top: calc(42 * var(--u)); height: calc(50 * var(--u)); background: linear-gradient(160deg, #3fd0ec, #0fa3c9 60%, #0a728e); animation-delay: -1.5s; }
+.pre-tile i:nth-child(3) { left: calc(73 * var(--u)); top: calc(27 * var(--u)); height: calc(32 * var(--u)); animation-delay: -1.2s; }
+.pre-shadow { width: calc(86 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, rgb(4 14 70 / 0.5), transparent); }
 .pre-word { font-size: calc(26 * var(--u)); font-weight: 800; letter-spacing: -0.02em; text-shadow: 0 2px 12px rgb(4 14 70 / 0.35); }
 .pre-track { width: calc(120 * var(--u)); height: 4px; border-radius: 4px; overflow: hidden; background: rgb(255 255 255 / 0.22); }
 .pre-track i { display: block; width: 40%; height: 100%; border-radius: inherit; background: #fff; animation: pre-slide var(--beat) ease-in-out infinite alternate; }
-@keyframes pre-enter { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
-@keyframes pre-wave { from { scale: 1 1; } to { scale: 1 0.64; } }
-@keyframes pre-float { from { translate: 0 0; } to { translate: 0 calc(-9 * var(--u)); } }
-@keyframes pre-shadow { from { scale: 1; opacity: 1; } to { scale: 0.78; opacity: 0.6; } }
+@keyframes pre-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pre-light { from { opacity: 0.3; } to { opacity: 1; } }
 @keyframes pre-slide { from { translate: 0 0; } to { translate: 150% 0; } }
 /* After a failed load, or with reduced motion, the finished logo holds still. */
 .preloader.still, .preloader.still :is(.pre-tile, .pre-tile i, .pre-shadow) { animation: none; }
