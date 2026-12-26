@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, NotebookPen, Pin, Plus, Search, Trash2 } from 'lucide-react';
+import { ArrowLeft, Download, LoaderCircle, NotebookPen, Pin, Plus, Search, Trash2 } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { useAddNote, useNotes, useRemove, useSubjects } from '../lib/data.js';
 import { dayOf, relativeDay, useNow } from '../lib/dates.js';
@@ -68,7 +68,8 @@ const STATUS = { saved: 'Saved', waiting: 'Saving…', failed: 'Not saved' };
 function NoteEditor({ note, subjects, onClose }) {
   const client = useQueryClient();
   const remove = useRemove('notes');
-  const { confirm } = useFeedback();
+  const { confirm, toast } = useFeedback();
+  const [exporting, setExporting] = useState(false);
   const [values, setValues] = useState({ title: note.title, body: note.body, subject: note.subject, pinned: note.pinned });
   const [status, setStatus] = useState('saved');
   const unsaved = useRef(null); // The newest text that has not been sent yet.
@@ -109,6 +110,18 @@ function NoteEditor({ note, subjects, onClose }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(flush, 700);
   };
+  const download = async () => {
+    setExporting(true);
+    try {
+      const { downloadNotePdf } = await import('../lib/notePdf.js');
+      await downloadNotePdf({ ...values, subject: subjects.find((item) => item.id === values.subject), updatedAt: note.updatedAt });
+      toast('PDF downloaded.');
+    } catch (error) {
+      toast(error.message || 'Could not create the PDF.', { error: true });
+    } finally {
+      setExporting(false);
+    }
+  };
   const erase = async () => {
     if (!(await confirm({ title: 'Delete this note?', text: 'It cannot be brought back.', action: 'Delete note' }))) return;
     clearTimeout(timer.current);
@@ -124,6 +137,10 @@ function NoteEditor({ note, subjects, onClose }) {
         <button type="button" className="icon-button note-back" aria-label="Back to all notes" onClick={onClose}><ArrowLeft size={20} /></button>
         <SubjectSelect aria-label="Subject" subjects={subjects} value={values.subject} onChange={(subject) => change({ subject })} />
         <span className={`note-status ${status}`} role="status">{STATUS[status]}{status === 'failed' && <button type="button" className="text-button" onClick={() => { setStatus('waiting'); flush(); }}>Try again</button>}</span>
+        <button type="button" className="button small note-download" aria-label="Download PDF" disabled={exporting} onClick={download}>
+          {exporting ? <LoaderCircle size={17} className="spin" aria-hidden="true" /> : <Download size={17} aria-hidden="true" />}
+          <span>{exporting ? 'Preparing…' : 'Download PDF'}</span>
+        </button>
         <button type="button" className={`icon-button ${values.pinned ? 'on' : ''}`} aria-pressed={values.pinned} aria-label="Pin to the top" title="Pin to the top" onClick={() => change({ pinned: !values.pinned })}><Pin size={18} /></button>
         <button type="button" className="icon-button" aria-label="Delete note" title="Delete note" onClick={erase}><Trash2 size={18} /></button>
       </div>

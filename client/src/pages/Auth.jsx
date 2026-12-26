@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { MailCheck } from 'lucide-react';
+import { CalendarDays, Layers, MailCheck, Timer } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { useForm } from '../lib/useForm.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -8,6 +8,12 @@ import { useFeedback } from '../context/FeedbackContext.jsx';
 import { Field, FormMessage, Logo, PasswordInput } from '../components/ui.jsx';
 
 const PASSWORD_HINT = 'At least 8 characters, with a letter and a number.';
+
+const POINTS = [
+  [CalendarDays, 'Plan the week', 'Fit study blocks around your classes.'],
+  [Timer, 'Focus in rounds', 'Time your work and see where it goes.'],
+  [Layers, 'Remember more', 'Keep notes and review flashcards.'],
+];
 
 // [column, first row, rows, color, label]
 const SAMPLE = [
@@ -35,9 +41,17 @@ function AuthPage({ title, sub, foot, children }) {
           {foot && <p className="auth-foot">{foot}</p>}
         </div>
       </main>
-      <aside className="auth-side" aria-hidden="true">
-        <p className="auth-line">Your classes, deadlines and revision in <mark>one week</mark> you can actually finish.</p>
-        <div className="sample-week">
+      <aside className="auth-side">
+        <Link to="/" className="auth-logo" aria-label="Termwise home page"><Logo /></Link>
+        <div className="auth-story">
+          <p className="auth-line">Your classes, deadlines and revision in <mark>one week</mark> you can actually finish.</p>
+          <ul className="auth-points">
+            {POINTS.map(([Icon, title, text]) => (
+              <li key={title}><Icon size={20} aria-hidden="true" /><span><strong>{title}</strong>{text}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div className="sample-week" aria-hidden="true">
           {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, index) => <b key={day} style={{ gridColumn: index + 1 }} className={index === 2 ? 'now' : ''}>{day}</b>)}
           {SAMPLE.map(([column, row, span, color, label], index) => (
             <span key={index} style={{ gridColumn: column, gridRow: `${row + 1} / span ${span}`, '--subject': `var(--c-${color})` }}>{label}</span>

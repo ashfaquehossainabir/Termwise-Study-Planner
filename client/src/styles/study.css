@@ -229,3 +229,11 @@ input.note-title:not([type='checkbox'], [type='radio']) { font-size: 1.6rem; fon
   .flashcard { padding: 12px; }
   .review > .button.wide, .grade { min-height: 46px !important; }
 }
+
+/* Note toolbar: a labelled PDF button that shrinks to its icon where space is tight. */
+.note-tools { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.note-download { display: inline-flex; align-items: center; gap: 7px; flex: none; }
+@media (max-width: 599px), (min-width: 768px) and (max-width: 1279px) {
+  .note-tools .note-download { width: 40px; justify-content: center; padding: 0; }
+  .note-download span { display: none; }
+}

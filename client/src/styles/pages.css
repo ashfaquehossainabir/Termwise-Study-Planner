@@ -362,3 +362,40 @@ ul.subject-grid > li { display: grid; }
   .hero { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }
   .hero > * { grid-column: 1 / -1; grid-row: auto; }
 }
+
+/* Log in and sign up: the story on the left, the form on the right. */
+.auth-inner { padding: 32px; }
+@media (min-width: 900px) {
+  .auth { grid-template-columns: minmax(0, 1.2fr) minmax(400px, 1fr); }
+  .auth-form { grid-column: 2; grid-row: 1; padding-inline: clamp(12px, 3vw, 48px); justify-content: center; }
+  .auth-side { grid-column: 1; grid-row: 1; justify-content: space-between; gap: 28px; padding: 32px clamp(28px, 4vw, 64px); }
+  .auth-form > .auth-logo { display: none; }
+  .auth-inner { max-width: 460px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; }
+  .auth-story { display: grid; gap: 28px; }
+  .auth-points { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .auth-points li { display: flex; gap: 14px; align-items: center; }
+  .auth-points svg { flex: none; box-sizing: content-box; padding: 10px; border-radius: 12px; background: rgb(255 255 255 / 0.14); }
+  .auth-points strong { display: block; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .auth-side .sample-week { display: none; }
+  .auth-side { justify-content: flex-start; }
+  .auth-story { margin-block: auto; }
+}
+@media (min-width: 900px) and (max-height: 600px) {
+  .auth-points { display: none; }
+}
+@media (max-width: 899px) {
+  .auth-inner { max-width: 440px; padding: 32px 0; }
+}
+@media (max-width: 380px) {
+  .auth-form { padding: 20px 16px; }
+  .auth h1 { font-size: 1.75rem; }
+}
+.auth-side .auth-logo { color: #fff; --logo-accent: #9fb8ff; }
+
+/* Log in and sign up logo: the mark sits in a solid badge. The .logo svg selectors
+   are needed to beat the dark bar colour set for the rest of the app. */
+.auth-logo .logo { gap: 12px; font-size: 1.5rem; }
+.auth-logo .logo svg { box-sizing: border-box; width: 46px; height: 46px; padding: 9px; border-radius: 14px; background: #1d43d8; color: #fff; --logo-accent: #9fb8ff; box-shadow: 0 8px 20px rgb(29 67 216 / 0.3); }
+.auth-side .auth-logo .logo svg { background: #fff; color: #1d43d8; --logo-accent: #0fa3c9; box-shadow: 0 10px 26px rgb(5 18 80 / 0.32); }

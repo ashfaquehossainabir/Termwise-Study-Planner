@@ -70,3 +70,13 @@ html:has(.landing) { scroll-behavior: smooth; scroll-padding-top: 84px; }
 .missing { display: grid; align-content: center; justify-items: center; gap: 14px; min-height: 100dvh; padding: 24px; text-align: center; }
 .missing .logo { margin-bottom: 14px; }
 .missing p { max-width: 44ch; margin-bottom: 8px; color: var(--ink-2); }
+
+/* On-scroll entrances (see lib/useHomeMotion.js). Screens also settle in from a slightly smaller size. */
+html.lenis:has(.landing) { scroll-behavior: auto; }
+.landing .reveal { opacity: 0; translate: 0 36px; transition: opacity 0.7s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.landing .shot.reveal { scale: 0.95; }
+.landing .reveal.seen { opacity: 1; translate: none; scale: 1; }
+/* Keyboard users see an item as soon as they reach it. */
+.landing .reveal:focus-within { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) { .landing .reveal { opacity: 1; translate: none; scale: 1; transition: none; } }
+@media print { .landing .reveal { opacity: 1; translate: none; scale: 1; } }

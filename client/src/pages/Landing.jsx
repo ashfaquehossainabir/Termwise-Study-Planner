@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Logo } from '../components/ui.jsx';
+import { useHomeMotion } from '../lib/useHomeMotion.js';
 
 // Real screens of the app, in the visitor's theme. first: the picture seen before scrolling.
 function Shot({ name, alt, first = false, sizes = '(max-width: 899px) 92vw, 640px' }) {
@@ -69,6 +70,7 @@ const QUESTIONS = [
 ];
 
 export default function Landing() {
+  useHomeMotion();
   return (
     <div className="landing">
       <a className="skip" href="#main">Skip to content</a>

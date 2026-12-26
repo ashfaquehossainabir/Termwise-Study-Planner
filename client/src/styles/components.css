@@ -279,3 +279,15 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--primary); widt
   .account-who small { display: none; }
   .account-side .nav-item, .account-side .logout-button { min-height: 36px; }
 }
+
+/* Preloader: the three study blocks of the logo fill in one after another. */
+.splash .logo { flex-direction: column; gap: 18px; font-size: clamp(1.5rem, 5vw, 1.9rem); }
+.splash .logo svg { box-sizing: border-box; width: clamp(76px, 20vmin, 108px); height: auto; aspect-ratio: 1; padding: 18px; border-radius: 28%; background: #fff; color: #1d43d8; --logo-accent: #0fa3c9; animation: splash-float 1.8s ease-in-out infinite; }
+.splash .logo rect { transform-box: fill-box; transform-origin: top; animation: splash-block 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.splash .logo rect:nth-child(2) { animation-delay: 0.18s; }
+.splash .logo rect:nth-child(3) { animation-delay: 0.36s; }
+@keyframes splash-block { 0%, 70%, 100% { transform: scaleY(1); opacity: 1; } 35% { transform: scaleY(0.3); opacity: 0.45; } }
+@keyframes splash-float { 0%, 100% { transform: translateY(0); box-shadow: 0 14px 30px rgb(5 18 80 / 0.3); } 50% { transform: translateY(-7px); box-shadow: 0 24px 40px rgb(5 18 80 / 0.24); } }
+/* Once loading has failed, or with reduced motion, the logo holds still. */
+.splash:has(button) .logo :is(svg, rect) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .splash .logo :is(svg, rect) { animation: none; } }
